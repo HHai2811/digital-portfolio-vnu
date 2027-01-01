@@ -169,6 +169,34 @@
       max-width: 1120px;
       margin: 0 auto;
     }
+    .audio-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid var(--border-ice);
+      background: rgba(8, 22, 38, 0.9);
+      color: var(--ice-bright);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px var(--ice-glow);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.28rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .audio-toggle:hover {
+      transform: scale(1.06);
+      border-color: var(--ice-primary);
+      background: rgba(14, 36, 60, 0.96);
+    }
+    .audio-toggle.is-muted {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
     @media (max-width: 680px) {
       .hero { grid-template-columns: 1fr; text-align: center; }
       .avatar { margin: 0 auto; }
@@ -244,7 +272,7 @@
           <img src="Screenshot%202026-10-17%20113733.png" alt="NV1 minh chứng 7" onerror="this.style.display='none'" />
           <img src="Screenshot%202026-10-17%20113816.png" alt="NV1 minh chứng 8" onerror="this.style.display='none'" />
           <img src="Screenshot%202026-10-17%20113848.png" alt="NV1 minh chứng 9" onerror="this.style.display='none'" />
-          <img src="Screenshot%202026-10-17%20114007.jpg" alt="NV1 minh chứng 10" onerror="this.style.display='none'" />
+          <img src="Screenshot%202026-10-17%20114007.png" alt="NV1 minh chứng 10" onerror="this.style.display='none'" />
         </div>
       </details>
     </section>
@@ -422,6 +450,9 @@
     Đàm Hoàng Hải · MSSV 25030697 · Lớp QHX6 · Digital Portfolio (GitHub Pages)
   </footer>
 
+  <audio id="bg-audio" src="Download.mp4" loop preload="auto" playsinline></audio>
+  <button id="audio-toggle" class="audio-toggle is-muted" type="button" aria-label="Bật hoặc tắt âm thanh" aria-pressed="false" title="Bật/Tắt nhạc nền">🔇</button>
+
   <script>
     (function () {
       const canvas = document.getElementById("sky-canvas");
@@ -514,6 +545,64 @@
       resize();
       window.addEventListener("resize", resize);
       requestAnimationFrame(render);
+    })();
+
+    (function () {
+      const audio = document.getElementById("bg-audio");
+      const btn = document.getElementById("audio-toggle");
+      if (!audio || !btn) return;
+
+      audio.loop = true;
+      audio.volume = 0.45;
+
+      function syncUI() {
+        const playing = !audio.paused && !audio.muted;
+        btn.textContent = playing ? "🔊" : "🔇";
+        btn.classList.toggle("is-muted", !playing);
+        btn.setAttribute("aria-pressed", String(playing));
+        btn.title = playing ? "Tắt nhạc nền" : "Bật nhạc nền";
+      }
+
+      async function tryPlay() {
+        try {
+          audio.muted = false;
+          await audio.play();
+          syncUI();
+          return true;
+        } catch (err) {
+          syncUI();
+          return false;
+        }
+      }
+
+      tryPlay();
+
+      const unlock = () => {
+        if (audio.paused) {
+          tryPlay().then((ok) => {
+            if (ok) {
+              document.removeEventListener("pointerdown", unlock);
+              document.removeEventListener("keydown", unlock);
+            }
+          });
+        }
+      };
+      document.addEventListener("pointerdown", unlock, { passive: true });
+      document.addEventListener("keydown", unlock, { passive: true });
+
+      btn.addEventListener("click", async (ev) => {
+        ev.stopPropagation();
+        if (audio.paused) {
+          await tryPlay();
+        } else {
+          audio.pause();
+          syncUI();
+        }
+      });
+
+      audio.addEventListener("play", syncUI);
+      audio.addEventListener("pause", syncUI);
+      audio.addEventListener("volumechange", syncUI);
     })();
   </script>
 </body>

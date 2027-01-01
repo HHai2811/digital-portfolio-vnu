@@ -1,39 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hồ sơ cá nhân — Đàm Hoàng Hải (25030697)</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio — Đàm Hoàng Hải (25030697)</title>
   <style>
     :root {
-      --bg: #05050a;
-      --surface: rgba(16, 11, 22, 0.78);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --crimson: #ff2e55;
-      --ember: #ff7a3d;
-      --nebula: #a855f7;
-      --crimson-soft: rgba(255, 46, 85, 0.16);
-      --border: rgba(255, 77, 109, 0.28);
-      --radius: 16px;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(255, 36, 78, 0.22), transparent 42%),
-        radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.18), transparent 45%),
-        radial-gradient(circle at 55% 85%, rgba(255, 106, 61, 0.16), transparent 48%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      overflow-x: hidden;
+      --bg-void: #03070d;
+      --bg-panel: rgba(8, 18, 30, 0.78);
+      --bg-card: rgba(11, 24, 39, 0.72);
+      --ice-primary: #7dd3fc;
+      --ice-bright: #e0f2fe;
+      --ice-glow: rgba(125, 211, 252, 0.28);
+      --border-ice: rgba(125, 211, 252, 0.22);
+      --text-main: #e6f1f8;
+      --text-muted: #94b3c8;
+      --accent-teal: #38bdf8;
     }
 
-    /* Nền vũ trụ & thiên hà */
-    #cosmos {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 10%, #0b1f33 0%, var(--bg-void) 60%, #010307 100%);
+      color: var(--text-main);
+      line-height: 1.68;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #sky-canvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -42,351 +46,664 @@
       pointer-events: none;
     }
 
+    /* Header / Nav */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(8, 6, 14, 0.76);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 6px 30px rgba(255, 46, 85, 0.08);
-    }
-    .nav-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand {
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-decoration: none;
-      background: linear-gradient(90deg, #ff4d6d, #ff9e44, #e879f9);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    nav { display: flex; flex-wrap: wrap; gap: 6px; }
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: 0.2s ease;
-    }
-    nav a:hover {
-      background: var(--crimson-soft);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(255, 46, 85, 0.35);
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(4, 10, 18, 0.76);
+      border-bottom: 1px solid var(--border-ice);
     }
 
-    main { max-width: 1040px; margin: 28px auto 72px; padding: 0 20px; }
-    .card {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      margin-bottom: 22px;
-      box-shadow:
-        0 10px 35px rgba(0, 0, 0, 0.55),
-        inset 0 0 24px rgba(255, 46, 85, 0.06);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 92, 124, 0.65);
-      box-shadow:
-        0 14px 40px rgba(255, 46, 85, 0.16),
-        inset 0 0 28px rgba(255, 122, 61, 0.08);
+
+    .brand {
+      font-weight: 700;
+      color: var(--ice-bright);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ice-primary);
+      box-shadow: 0 0 12px var(--ice-primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--ice-bright);
+      border-color: var(--border-ice);
+      background: rgba(125, 211, 252, 0.1);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Hero */
     .hero {
+      background: linear-gradient(135deg, rgba(13, 30, 48, 0.84), rgba(5, 12, 22, 0.88));
+      border: 1px solid var(--border-ice);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(125, 211, 252, 0.06);
       display: grid;
-      grid-template-columns: 148px 1fr;
-      gap: 24px;
+      grid-template-columns: auto 1fr;
+      gap: 1.75rem;
       align-items: center;
     }
+
     .avatar {
-      width: 148px;
-      height: 148px;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
       object-fit: cover;
-      border-radius: 20px;
-      border: 2px solid rgba(255, 77, 109, 0.7);
-      box-shadow: 0 0 26px rgba(255, 46, 85, 0.45), 0 0 48px rgba(168, 85, 247, 0.2);
-      background: #14101d;
+      border: 2px solid var(--ice-primary);
+      box-shadow: 0 0 26px var(--ice-glow);
+      background: #0d2236;
     }
+
     .badge {
       display: inline-block;
-      background: linear-gradient(90deg, rgba(255, 46, 85, 0.22), rgba(168, 85, 247, 0.2));
-      border: 1px solid rgba(255, 92, 124, 0.45);
-      color: #ff9eb0;
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 4px 12px;
+      font-size: 0.8rem;
+      color: var(--ice-bright);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 0.25rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 0.65rem;
     }
+
     h1 {
-      margin: 0 0 8px;
-      font-size: 1.78rem;
-      line-height: 1.26;
-      background: linear-gradient(90deg, #ffffff 0%, #ff8fa3 55%, #ffd166 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      color: #f0f9ff;
+      letter-spacing: -0.01em;
     }
-    h2 { margin: 0 0 10px; font-size: 1.26rem; color: #fff; }
-    h3 { margin: 14px 0 6px; font-size: 1rem; color: #ff8fa3; }
-    .student-name {
-      margin: 0 0 4px;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #ff5c7c;
-      text-shadow: 0 0 16px rgba(255, 46, 85, 0.55);
+
+    .meta {
+      color: var(--ice-primary);
+      margin: 0.4rem 0 0.8rem;
+      font-size: 0.96rem;
     }
-    .meta { color: var(--muted); margin: 0 0 12px; }
-    .goals { margin: 0; color: #f1f5f9; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .placeholder {
-      border: 1px dashed rgba(255, 110, 138, 0.45);
-      background: rgba(10, 8, 18, 0.72);
+
+    .lead {
+      color: var(--text-main);
+      max-width: 72ch;
+    }
+
+    /* Sections */
+    section.panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-ice);
+      border-radius: 18px;
+      padding: 1.75rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.32);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.15);
+    }
+
+    .sec-tag {
+      font-size: 0.82rem;
+      color: var(--ice-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--ice-bright);
+      margin-top: 0.15rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--ice-primary);
+      margin: 1.15rem 0 0.45rem;
+    }
+
+    p + p {
+      margin-top: 0.65rem;
+    }
+
+    ul, ol {
+      padding-left: 1.35rem;
+      margin-top: 0.4rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
       border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.94rem;
-      color: var(--muted);
+      border: 1px solid rgba(125, 211, 252, 0.18);
     }
-    code { color: #fda4af; background: rgba(255, 46, 85, 0.14); padding: 2px 6px; border-radius: 6px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.93rem; }
-    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
-    th { background: rgba(255, 46, 85, 0.12); color: #ffd6de; }
-    @media (max-width: 640px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .avatar { margin: 0 auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: rgba(5, 14, 24, 0.72);
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(125, 211, 252, 0.12);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--ice-bright);
+      background: rgba(125, 211, 252, 0.1);
+      font-weight: 600;
+    }
+
+    details {
+      margin-top: 0.85rem;
+      background: rgba(6, 16, 28, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--ice-bright);
+      font-weight: 600;
+    }
+
+    code {
+      color: var(--ice-bright);
+      background: rgba(125, 211, 252, 0.12);
+      padding: 0.12rem 0.38rem;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+
+    .img-slot {
+      margin-top: 0.9rem;
+      border: 1px dashed rgba(125, 211, 252, 0.35);
+      border-radius: 12px;
+      padding: 0.75rem;
+      background: rgba(4, 12, 22, 0.6);
+      text-align: center;
+    }
+
+    .img-slot img {
+      max-width: 100%;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 0.45rem;
+    }
+
+    .img-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 1.5rem 1rem 3rem;
+      border-top: 1px solid rgba(125, 211, 252, 0.12);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .avatar {
+        margin: 0 auto;
+      }
     }
   </style>
 </head>
 <body>
-  <canvas id="cosmos" aria-hidden="true"></canvas>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
   <header>
     <div class="nav-wrap">
-      <a class="brand" href="#intro">Hồ sơ cá nhân</a>
-      <nav>
-        <a href="#intro">Giới thiệu</a>
-        <a href="#task-1">NV1</a>
-        <a href="#task-2">NV2</a>
-        <a href="#task-3">NV3</a>
-        <a href="#task-4">NV4</a>
-        <a href="#task-5">NV5</a>
-        <a href="#task-6">NV6</a>
-        <a href="#summary">Tổng kết</a>
+      <a class="brand" href="#top"><span class="brand-dot"></span>Portfolio · 25030697</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#top">Giới thiệu</a>
+        <a href="#nv1">NV1</a>
+        <a href="#nv2">NV2</a>
+        <a href="#nv3">NV3</a>
+        <a href="#nv4">NV4</a>
+        <a href="#nv5">NV5</a>
+        <a href="#nv6">NV6</a>
+        <a href="#tong-ket">Tổng kết</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section id="intro" class="card hero">
-      <img class="avatar" src="avt.jpg" alt="Ảnh đại diện Đàm Hoàng Hải" />
+  <main id="top">
+    <section class="hero">
+      <img class="avatar" src="avt.jpg" alt="Ảnh đại diện Đàm Hoàng Hải" onerror="this.style.display='none'" />
       <div>
-        <p class="student-name">Đàm Hoàng Hải</p>
-        <h1>Hồ sơ số tổng hợp 6 nhiệm vụ thực hành và đánh giá cá nhân</h1>
-        <p class="meta">MSSV: <strong>25030697</strong> · Lớp: <strong>QHX6</strong> · Môn: Nhập môn Công nghệ số &amp; Ứng dụng AI (ĐHQGHN)</p>
-        <p class="goals">
-          <strong>Mục tiêu học tập &amp; portfolio:</strong> Làm chủ nền tảng làm việc số, tìm kiếm học thuật, kỹ thuật viết prompt và sử dụng AI có trách nhiệm; đồng thời hệ thống hóa minh chứng 6 nhiệm vụ theo rubric môn học trên một trang web trực quan, dễ tra cứu và xuất bản qua GitHub Pages.
+        <span class="badge">Bài số 1 · Digital Portfolio · ĐHQGHN</span>
+        <h1>Đàm Hoàng Hải</h1>
+        <p class="meta">MSSV: <strong>25030697</strong> · Lớp: <strong>QHX6</strong> · Học phần: Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</p>
+        <p class="lead">
+          Hồ sơ số tổng hợp 6 báo cáo thực hành và đánh giá cá nhân theo rubric môn học, xuất bản qua GitHub Pages với giao diện nền đen ánh xanh băng, bầu trời sao lấp lánh và mưa sao băng lao chéo.
         </p>
       </div>
     </section>
 
-    <section id="task-1" class="card">
-      <span class="badge">Nhiệm vụ 1 · 1 điểm</span>
-      <h2>Quản lý tệp và thư mục</h2>
-      <div class="grid-2">
-        <div class="placeholder">
-          <strong>Quy tắc đặt tên &amp; cấu trúc:</strong> [Điền quy tắc đặt tên tệp/thư mục và lý do thiết kế].
+    <!-- NV1 -->
+    <section id="nv1" class="panel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Nhiệm vụ 1 · Hệ điều hành</span>
+          <h2>Quản lý tệp và thư mục trên Windows</h2>
         </div>
-        <div class="placeholder">
-          <strong>Ảnh chụp cây thư mục:</strong> Tải ảnh lên repo rồi thay bằng <code>&lt;img src="task1.png" alt="Cây thư mục"&gt;</code>.
+      </div>
+      <p>
+        Thực hành thao tác quản lý tệp và thư mục trên File Explorer (<code>Win + E</code>), làm việc trên ổ đĩa dữ liệu <code>New Volume (D:)</code> để tách biệt dữ liệu cá nhân khỏi hệ thống.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Cấu trúc thư mục &amp; quy ước</h3>
+          <ul>
+            <li>Thư mục gốc: <code>D:\ThucHanh_DamHoangHai</code></li>
+            <li>Thư mục con: <code>TaiLieu</code></li>
+            <li>Tệp thực hành: <code>GhiChuQuanTrong.txt</code>, <code>DiChuyen.txt</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Chuỗi thao tác đã kiểm chứng</h3>
+          <ol>
+            <li>Tạo thư mục &amp; tệp văn bản, đổi tên bằng <code>F2</code>.</li>
+            <li>Sao chép (<code>Ctrl+C / Ctrl+V</code>) và di chuyển (<code>Ctrl+X / Ctrl+V</code>).</li>
+            <li>Xóa vào Recycle Bin (<code>Delete</code>), kiểm tra xóa vĩnh viễn (<code>Shift+Delete</code>) và khôi phục (<code>Restore</code>).</li>
+          </ol>
+        </div>
+      </div>
+      <div class="img-slot">
+        <img src="assets/nv1-explorer.png" alt="Minh chứng thực hành Windows File Explorer" onerror="this.style.display='none'" />
+        <p class="img-caption">Slot ảnh minh chứng: tải ảnh chụp màn hình lên <code>assets/nv1-explorer.png</code> để hiển thị trực tiếp.</p>
+      </div>
+    </section>
+
+    <!-- NV2 -->
+    <section id="nv2" class="panel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Nhiệm vụ 2 · Thông tin học thuật</span>
+          <h2>Tìm kiếm và đánh giá thông tin học thuật</h2>
+        </div>
+      </div>
+      <p>
+        <strong>Chủ đề:</strong> Ứng dụng trí tuệ nhân tạo (AI) trong quản lý và nâng cao hiệu quả hoạt động của tổ chức (tập trung vào ra quyết định, năng lực tổ chức, phối hợp người–AI và quản trị rủi ro; phạm vi ưu tiên 2018–2024).
+      </p>
+      <p>
+        <strong>Từ khóa &amp; kiểm chứng:</strong> <code>"artificial intelligence in management"</code>, <code>"AI in organizations"</code>, <code>"organizational decision-making"</code>, <code>"AI capability and firm performance"</code>, <code>"human–AI collaboration"</code>, <code>"AI governance"</code>; đối chiếu qua DOI, tạp chí phản biện và nguồn chính sách OECD.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Tài liệu / Nguồn</th>
+              <th>Loại &amp; Nội dung chính</th>
+              <th>Đánh giá độ tin cậy</th>
+              <th>Xếp hạng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Jarrahi (2018), <em>Business Horizons</em></td><td>Phối hợp người–AI trong ra quyết định</td><td>Có DOI, tạp chí rõ; thiên khái niệm</td><td>A</td></tr>
+            <tr><td>2</td><td>Shrestha, Ben-Menahem &amp; von Krogh (2019), <em>CMR</em></td><td>Khung cấu trúc ra quyết định người–AI</td><td>Truy nguyên đầy đủ; thiên lý thuyết</td><td>A</td></tr>
+            <tr><td>3</td><td>Mikalef &amp; Gupta (2021), <em>Information &amp; Management</em></td><td>Thang đo năng lực AI &amp; hiệu quả doanh nghiệp</td><td>Nghiên cứu thực nghiệm, DOI rõ</td><td>A</td></tr>
+            <tr><td>4</td><td>Raisch &amp; Krakowski (2021), <em>AMR</em></td><td>Nghịch lý tự động hóa – tăng cường năng lực</td><td>Tạp chí uy tín; không kiểm định thực nghiệm</td><td>A</td></tr>
+            <tr><td>5</td><td>Dwivedi et al. (2021), <em>IJIM</em></td><td>Tổng quan cơ hội, thách thức &amp; quản trị AI</td><td>Liên ngành, có DOI; phạm vi rộng</td><td>A</td></tr>
+            <tr><td>6</td><td>Collins et al. (2021), <em>IJIM</em></td><td>Tổng quan hệ thống giá trị kinh doanh của AI</td><td>Phương pháp tổng quan rõ, có DOI</td><td>A</td></tr>
+            <tr><td>7</td><td>Olan et al. (2022), <em>Journal of Business Research</em></td><td>AI, chia sẻ tri thức &amp; hiệu quả tổ chức</td><td>Liên quan trực tiếp; cần đọc toàn văn</td><td>A</td></tr>
+            <tr><td>8</td><td>Lee et al. (2023), <em>Information &amp; Management</em></td><td>Tổng quan triển khai AI trong tổ chức</td><td>Có DOI; nguồn tổng quan chủ yếu đến 2021</td><td>A</td></tr>
+            <tr><td>9</td><td>Russell &amp; Norvig (2021), <em>AI: A Modern Approach</em></td><td>Giáo trình nền tảng AI (ấn bản 4)</td><td>ISBN rõ; thiên kỹ thuật rộng</td><td>B</td></tr>
+            <tr><td>10</td><td>OECD (2024), <em>AI Principles</em></td><td>Nguyên tắc AI đáng tin cậy &amp; chính sách</td><td>Tổ chức liên chính phủ; không phải thực nghiệm</td><td>A</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- NV3 -->
+    <section id="nv3" class="panel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Nhiệm vụ 3 · Prompt Engineering</span>
+          <h2>Viết Prompt hiệu quả cho các tác vụ học tập</h2>
+        </div>
+      </div>
+      <p>
+        Thử nghiệm 3 cấp độ prompt (Cơ bản – Cải tiến – Nâng cao) trên ChatGPT &amp; Gemini với 3 tác vụ: (1) Tóm tắt Kasneci et al. (2023), (2) Giải thích LLM, (3) Tạo bộ câu hỏi ôn tập theo thang Bloom.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Kỹ thuật nâng cao áp dụng</h3>
+          <ul>
+            <li><strong>Role &amp; Context:</strong> Định vị vai trò và đối tượng người học.</li>
+            <li><strong>Chain-of-Thought:</strong> Chia quy trình suy luận từng bước.</li>
+            <li><strong>Few-Shot Examples:</strong> Cung cấp mẫu chuẩn cho câu hỏi tình huống.</li>
+            <li><strong>Constraints &amp; Format:</strong> Chống ảo giác thông tin, xuất bảng 4 cột.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>6 nguyên tắc cốt lõi</h3>
+          <ol>
+            <li>Xác định rõ vai trò &amp; đối tượng.</li>
+            <li>Chia nhỏ nhiệm vụ &amp; dẫn dắt tư duy.</li>
+            <li>Cung cấp ví dụ mẫu chuẩn xác.</li>
+            <li>Thiết lập ràng buộc chống ảo giác.</li>
+            <li>Quy định rõ định dạng đầu ra.</li>
+            <li>Duy trì tư duy phản biện &amp; kiểm chứng chéo.</li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section id="task-2" class="card">
-      <span class="badge">Nhiệm vụ 2 · 1 điểm</span>
-      <h2>Tìm kiếm &amp; đánh giá thông tin</h2>
-      <table>
-        <thead>
-          <tr><th>Toán tử (≥ 3–4 loại)</th><th>Truy vấn / Minh chứng</th><th>Đánh giá độ tin cậy nguồn</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>site:</code>, <code>filetype:</code>, <code>"..."</code></td>
-            <td>[Điền từ khóa &amp; ảnh chụp kết quả]</td>
-            <td>[Nhận xét tính xác thực, tác giả, thời điểm]</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="task-3" class="card">
-      <span class="badge">Nhiệm vụ 3 · 1 điểm</span>
-      <h2>Viết Prompt hiệu quả</h2>
-      <div class="grid-2">
-        <div class="placeholder"><strong>Prompt ban đầu:</strong> [Dán prompt nháp].</div>
-        <div class="placeholder"><strong>Prompt cải tiến:</strong> [Dán prompt có vai trò, bối cảnh, ràng buộc, định dạng].</div>
+    <!-- NV4 -->
+    <section id="nv4" class="panel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Nhiệm vụ 4 · Cộng tác số</span>
+          <h2>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h2>
+        </div>
       </div>
-      <h3>So sánh &amp; lý do tối ưu</h3>
-      <p class="placeholder">[Nêu sự khác biệt kết quả và cơ chế cải thiện].</p>
+      <p>
+        <strong>Dự án nhóm (5 thành viên):</strong> <em>Xây dựng cẩm nang ứng dụng AI trong học tập</em> (thời gian 1 tuần). Vai trò cá nhân: Nội dung &amp; Tổng hợp tài liệu, điều phối tiến độ.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Công cụ</th>
+              <th>Vai trò</th>
+              <th>Ưu điểm</th>
+              <th>Hạn chế</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Trello</td><td>Quản lý Kanban, nhãn, deadline</td><td>Trực quan, tích hợp Google Drive</td><td>Thiếu Gantt chi tiết ở bản miễn phí</td></tr>
+            <tr><td>Google Docs</td><td>Soạn thảo, Suggesting, Version History</td><td>Cộng tác thời gian thực, lưu lịch sử</td><td>Dễ lệch định dạng khi xuất .docx</td></tr>
+            <tr><td>Google Drive</td><td>Cây thư mục 3 cấp &amp; phân quyền</td><td>15GB miễn phí, phân quyền rõ</td><td>Phụ thuộc kết nối nếu chưa bật Offline</td></tr>
+            <tr><td>Teams / Discord</td><td>Trao đổi theo kênh &amp; họp trực tuyến</td><td>Tách kênh rõ, gọi/chia sẻ màn hình</td><td>Dễ trôi/lỡ tin nếu thiếu <code>@mention</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>3 thách thức nhóm &amp; giải pháp đã triển khai</summary>
+        <ul>
+          <li><strong>Xung đột chỉnh sửa:</strong> Phân chia tiểu mục bằng <code>@tên</code>, bắt buộc dùng Suggesting/Comment.</li>
+          <li><strong>Trễ cập nhật tiến độ:</strong> Bình luận trực tiếp trên thẻ Trello, bật nhắc hạn trước 12 giờ.</li>
+          <li><strong>Phân mảnh tệp tin:</strong> Chuẩn hóa cây thư mục 3 cấp và quy tắc đặt tên <code>[MaNhom]_[TenPhanViec]_[HoTenVietTat]_[NgayThang_PhienBan]</code>.</li>
+        </ul>
+      </details>
     </section>
 
-    <section id="task-4" class="card">
-      <span class="badge">Nhiệm vụ 4 · 1 điểm</span>
-      <h2>Hợp tác trực tuyến</h2>
-      <p class="placeholder"><strong>Công cụ &amp; quy trình:</strong> [Trello / Notion / GitHub Projects, cách phân công, theo dõi tiến độ + ảnh chụp minh họa].</p>
+    <!-- NV5 -->
+    <section id="nv5" class="panel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Nhiệm vụ 5 · AI tạo sinh</span>
+          <h2>Sáng tạo nội dung với hệ sinh thái AI</h2>
+        </div>
+      </div>
+      <p>
+        <strong>Sản phẩm:</strong> Infographic &amp; bài phân tích <em>"Kỹ năng nhận diện và phòng tránh tin giả (Fake News) trong kỷ nguyên AI"</em> cho sinh viên ĐHQGHN.
+      </p>
+      <ul>
+        <li><strong>Google Gemini &amp; ChatGPT (~35% văn bản thô):</strong> Lên dàn ý, đối chiếu chéo; biên tập lại rút còn 20–25 từ/mục, bổ sung ví dụ thực tế (giả mạo thông báo học phí, Deepfake cuộc gọi).</li>
+        <li><strong>AI Image Generator (~40% thị giác):</strong> Tạo vector minh họa, sửa lỗi thừa ngón/chữ biến dạng bằng ràng buộc <code>no text</code> và hậu kỳ.</li>
+        <li><strong>Canva AI (~25% dàn trang):</strong> Dùng Magic Design &amp; Background Remover, tinh chỉnh lưới, font tiếng Việt và footer tác giả (tổng thời gian rút từ 4–5 giờ còn ~1,5 giờ).</li>
+      </ul>
     </section>
 
-    <section id="task-5" class="card">
-      <span class="badge">Nhiệm vụ 5 · 1 điểm</span>
-      <h2>Sáng tạo nội dung với AI</h2>
-      <p class="placeholder"><strong>Sản phẩm &amp; quy trình:</strong> [Tên sản phẩm, link/file nhúng, công cụ AI đã dùng, các bước thực hiện].</p>
+    <!-- NV6 -->
+    <section id="nv6" class="panel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Nhiệm vụ 6 · Liêm chính &amp; đạo đức</span>
+          <h2>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h2>
+        </div>
+      </div>
+      <p>
+        Phân tích định hướng chính sách AI tại ĐHQGHN (hỗ trợ có kiểm soát, giữ liêm chính học thuật, khai báo minh bạch), quy trình 3 prompt kiểm chứng và ranh giới giữa hỗ trợ hợp lý với gian lận học thuật/bản quyền.
+      </p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Bộ 6 nguyên tắc cá nhân</h3>
+          <ol>
+            <li>Tự chủ tư duy và làm việc độc lập.</li>
+            <li>Kiểm chứng mọi thông tin trước khi tin dùng.</li>
+            <li>Minh bạch và khai báo đầy đủ mức độ dùng AI.</li>
+            <li>Tôn trọng quyền sở hữu trí tuệ &amp; nguồn gốc.</li>
+            <li>Bảo mật thông tin cá nhân và dữ liệu nhạy cảm.</li>
+            <li>Dùng AI để nâng cao kỹ năng, tránh lệ thuộc.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Khai báo minh bạch</h3>
+          <p>
+            AI chỉ hỗ trợ gợi ý dàn ý, bản nháp rủi ro và rà soát diễn đạt; khâu kiểm chứng nguồn, chỉnh sửa và chịu trách nhiệm cuối cùng do sinh viên thực hiện.
+          </p>
+          <div class="img-slot">
+            <img src="assets/nv6-infographic.png" alt="Infographic Sử dụng AI có trách nhiệm trong học thuật" onerror="this.style.display='none'" />
+            <p class="img-caption">Slot Infographic: <code>assets/nv6-infographic.png</code></p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="task-6" class="card">
-      <span class="badge">Nhiệm vụ 6 · 1 điểm</span>
-      <h2>AI có trách nhiệm</h2>
-      <ol class="placeholder">
-        <li>[Nguyên tắc 1 — minh bạch &amp; kiểm chứng]</li>
-        <li>[Nguyên tắc 2 — bảo mật dữ liệu cá nhân]</li>
-        <li>[Nguyên tắc 3 — liêm chính học thuật]</li>
-        <li>[Nguyên tắc 4 — giảm thiên kiến]</li>
-        <li>[Nguyên tắc 5–7 — liên kết chính sách &amp; trách nhiệm pháp lý]</li>
-      </ol>
-    </section>
-
-    <section id="summary" class="card">
-      <span class="badge">Tổng kết · 1 điểm</span>
-      <h2>Tổng kết và đánh giá bản thân</h2>
-      <p class="placeholder">[Kỹ năng đạt được, khó khăn lớn nhất, bài học kinh nghiệm và cách áp dụng sau môn học].</p>
+    <!-- Tổng kết -->
+    <section id="tong-ket" class="panel">
+      <div class="sec-head">
+        <div>
+          <span class="sec-tag">Đánh giá cuối kỳ</span>
+          <h2>Tổng kết và định hướng áp dụng</h2>
+        </div>
+      </div>
+      <p>
+        Qua 6 báo cáo thực hành, mình củng cố trọn vẹn chuỗi năng lực số: tổ chức dữ liệu chuẩn hóa, truy xuất &amp; xếp hạng nguồn học thuật, thiết kế prompt có kiểm soát, điều phối nhóm trực tuyến, sáng tạo đa phương tiện với AI và tuân thủ liêm chính học thuật. Trong học tập và nghiên cứu tiếp theo, mình sẽ duy trì nguyên tắc <em>human-in-the-loop</em>: dùng AI để tăng tốc khám phá, nhưng luôn kiểm chứng bằng nguồn gốc và tự chịu trách nhiệm cho sản phẩm cuối cùng.
+      </p>
     </section>
   </main>
 
+  <footer>
+    Đàm Hoàng Hải · MSSV 25030697 · Lớp QHX6 · Digital Portfolio (GitHub Pages)
+  </footer>
+
   <script>
-    (() => {
-      const canvas = document.getElementById("cosmos");
+    (function () {
+      const canvas = document.getElementById("sky-canvas");
       const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, dpr = 1;
-      const mouse = { x: 0.5, y: 0.5 };
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const stars = Array.from({ length: 190 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        r: Math.random() * 1.7 + 0.35,
-        tw: Math.random() * Math.PI * 2,
-        sp: Math.random() * 0.03 + 0.01,
-        hue: Math.random() < 0.55 ? 350 : (Math.random() < 0.75 ? 18 : 285)
-      }));
-
-      const galaxies = Array.from({ length: 5 }, (_, i) => ({
-        x: 0.14 + i * 0.2 + (Math.random() - 0.5) * 0.08,
-        y: 0.18 + ((i * 0.23) % 0.72),
-        rx: 55 + Math.random() * 65,
-        ry: 18 + Math.random() * 24,
-        rot: (Math.random() - 0.5) * 1.4,
-        vx: (Math.random() - 0.5) * 0.00018,
-        vy: (Math.random() - 0.5) * 0.00014,
-        vrot: (Math.random() - 0.5) * 0.003,
-        c1: i % 2 === 0 ? "rgba(255, 46, 85, 0.36)" : "rgba(255, 122, 61, 0.32)",
-        c2: i % 3 === 0 ? "rgba(168, 85, 247, 0.28)" : "rgba(255, 209, 102, 0.18)"
-      }));
+      let width = 0;
+      let height = 0;
+      let stars = [];
+      let meteors = [];
 
       function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const starCount = Math.min(260, Math.floor((width * height) / 5500));
+        stars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.65 + 0.35,
+          baseAlpha: Math.random() * 0.75 + 0.2,
+          twinkleSpeed: Math.random() * 0.025 + 0.006,
+          phase: Math.random() * Math.PI * 2,
+          iceTint: Math.random() > 0.35
+        }));
       }
 
-      window.addEventListener("resize", resize);
-      window.addEventListener("pointermove", (e) => {
-        mouse.x = e.clientX / Math.max(w, 1);
-        mouse.y = e.clientY / Math.max(h, 1);
-      }, { passive: true });
+      function spawnMeteor() {
+        // Lao chéo từ trên-trái xuống dưới-phải
+        const startX = Math.random() * (width * 1.15) - width * 0.1;
+        const startY = Math.random() * (height * 0.45) - 40;
+        const speed = Math.random() * 7 + 8.5;
+        const angle = Math.PI * 0.24 + (Math.random() * 0.08 - 0.04); // ~43°
+        meteors.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          len: Math.random() * 120 + 85,
+          alpha: 1,
+          width: Math.random() * 1.6 + 1.1
+        });
+      }
+
+      let lastMeteorTime = 0;
+
+      function render(now) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Ánh xanh băng nhẹ ở góc trên
+        const aura = ctx.createRadialGradient(width * 0.78, height * 0.12, 20, width * 0.78, height * 0.12, Math.max(width, height) * 0.55);
+        aura.addColorStop(0, "rgba(125, 211, 252, 0.09)");
+        aura.addColorStop(0.5, "rgba(56, 189, 248, 0.03)");
+        aura.addColorStop(1, "rgba(3, 7, 13, 0)");
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, width, height);
+
+        // Bầu trời sao lấp lánh
+        for (const s of stars) {
+          s.phase += s.twinkleSpeed;
+          const alpha = reducedMotion
+            ? s.baseAlpha
+            : Math.max(0.08, Math.min(1, s.baseAlpha + Math.sin(s.phase) * 0.35));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.iceTint
+            ? `rgba(186, 230, 253, ${alpha})`
+            : `rgba(240, 249, 255, ${alpha})`;
+          ctx.fill();
+        }
+
+        // Mưa sao băng lao chéo
+        if (!reducedMotion) {
+          if (now - lastMeteorTime > 320 + Math.random() * 520) {
+            spawnMeteor();
+            if (Math.random() > 0.65) spawnMeteor();
+            lastMeteorTime = now;
+          }
+
+          for (let i = meteors.length - 1; i >= 0; i--) {
+            const m = meteors[i];
+            const tailX = m.x - (m.vx / Math.hypot(m.vx, m.vy)) * m.len;
+            const tailY = m.y - (m.vy / Math.hypot(m.vx, m.vy)) * m.len;
+
+            const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+            grad.addColorStop(0, `rgba(240, 249, 255, ${m.alpha})`);
+            grad.addColorStop(0.25, `rgba(125, 211, 252, ${m.alpha * 0.75})`);
+            grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+
+            ctx.beginPath();
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = m.width;
+            ctx.lineCap = "round";
+            ctx.stroke();
+
+            // Đầu sao băng phát sáng xanh băng
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.width * 1.4, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(224, 242, 254, ${m.alpha})`;
+            ctx.fill();
+
+            m.x += m.vx;
+            m.y += m.vy;
+            m.alpha -= 0.011;
+
+            if (m.x > width + 220 || m.y > height + 220 || m.alpha <= 0) {
+              meteors.splice(i, 1);
+            }
+          }
+        }
+
+        requestAnimationFrame(render);
+      }
 
       resize();
-
-      let t = 0;
-      function draw() {
-        t += 0.016;
-        ctx.clearRect(0, 0, w, h);
-
-        // Các thiên hà bay xung quanh
-        const px = (mouse.x - 0.5) * 26;
-        const py = (mouse.y - 0.5) * 26;
-
-        for (const g of galaxies) {
-          g.x += g.vx;
-          g.y += g.vy;
-          g.rot += g.vrot;
-          if (g.x < -0.15) g.x = 1.15;
-          if (g.x > 1.15) g.x = -0.15;
-          if (g.y < -0.15) g.y = 1.15;
-          if (g.y > 1.15) g.y = -0.15;
-
-          const cx = g.x * w + px * 0.6;
-          const cy = g.y * h + py * 0.6;
-
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(g.rot);
-
-          const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, g.rx);
-          grad.addColorStop(0, "rgba(255, 240, 245, 0.55)");
-          grad.addColorStop(0.32, g.c1);
-          grad.addColorStop(0.68, g.c2);
-          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-
-          ctx.scale(1, g.ry / g.rx);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(0, 0, g.rx, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Vòng xoắn sáng nhẹ quanh lõi thiên hà
-          ctx.strokeStyle = "rgba(255, 130, 155, 0.25)";
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          for (let a = 0; a < Math.PI * 3.2; a += 0.25) {
-            const rad = a * 7.5;
-            const sx = Math.cos(a) * rad;
-            const sy = Math.sin(a) * rad * 0.55;
-            if (a === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-          }
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // Sao lấp lánh ánh đỏ - cam - tím
-        for (const s of stars) {
-          const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 2.4 + s.tw));
-          const sx = ((s.x * w + px * s.sp * 18) % w + w) % w;
-          const sy = ((s.y * h + py * s.sp * 18) % h + h) % h;
-
-          ctx.beginPath();
-          ctx.fillStyle = `hsla(${s.hue}, 95%, 74%, ${alpha})`;
-          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        requestAnimationFrame(draw);
-      }
-      draw();
+      window.addEventListener("resize", resize);
+      requestAnimationFrame(render);
     })();
   </script>
 </body>

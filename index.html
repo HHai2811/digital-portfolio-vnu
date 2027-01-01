@@ -6,28 +6,42 @@
   <title>Hồ sơ cá nhân — Đàm Hoàng Hải (25030697)</title>
   <link rel="icon" type="image/jpeg" href="avt.jpg" />
   <link rel="apple-touch-icon" href="avt.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #03070d;
-      --bg-panel: rgba(8, 18, 30, 0.8);
-      --bg-card: rgba(11, 24, 39, 0.76);
+      --bg-void: #040914;
+      --bg-surface: rgba(11, 22, 38, 0.55);
       --ice-primary: #7dd3fc;
       --ice-bright: #e0f2fe;
-      --ice-glow: rgba(125, 211, 252, 0.32);
-      --border-ice: rgba(125, 211, 252, 0.24);
+      --ice-glow: rgba(125, 211, 252, 0.25);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-ice: rgba(125, 211, 252, 0.28);
       --text-main: #e6f1f8;
       --text-muted: #94b3c8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(circle at 20% 10%, #0b1f33 0%, var(--bg-void) 60%, #010307 100%);
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, #0b1f33 0%, var(--bg-void) 55%, #02040a 100%);
       color: var(--text-main);
-      line-height: 1.68;
+      line-height: 1.72;
       overflow-x: hidden;
       min-height: 100vh;
     }
+
     #sky-canvas {
       position: fixed;
       inset: 0;
@@ -36,172 +50,463 @@
       z-index: -1;
       pointer-events: none;
     }
+
+    /* Thanh menu gọn, cuộn ngang 1 dòng trên mobile */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
-      background: rgba(4, 10, 18, 0.78);
-      border-bottom: 1px solid var(--border-ice);
+      background: rgba(4, 9, 20, 0.84);
+      border-bottom: 1px solid var(--border-subtle);
     }
+
     .nav-wrap {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0.85rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      flex-wrap: wrap;
     }
+
     .brand {
       font-weight: 700;
+      font-size: 0.96rem;
       color: var(--ice-bright);
       text-decoration: none;
-      letter-spacing: 0.02em;
-      display: flex;
+      white-space: nowrap;
+      display: inline-flex;
       align-items: center;
       gap: 0.5rem;
+      flex-shrink: 0;
     }
+
     .brand-dot {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: var(--ice-primary);
-      box-shadow: 0 0 12px var(--ice-primary);
+      box-shadow: 0 0 10px var(--ice-primary);
     }
-    nav { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
     nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.9rem;
-      padding: 0.35rem 0.65rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.36rem 0.72rem;
       border-radius: 999px;
       border: 1px solid transparent;
-      transition: 0.2s ease;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
     }
-    nav a:hover, nav a:focus-visible {
+
+    nav a:hover,
+    nav a:focus-visible {
       color: var(--ice-bright);
-      border-color: var(--border-ice);
-      background: rgba(125, 211, 252, 0.12);
+      background: rgba(125, 211, 252, 0.1);
     }
+
+    nav a.active {
+      color: #04101d;
+      background: var(--ice-primary);
+      border-color: var(--ice-primary);
+      font-weight: 600;
+    }
+
+    /* Container chính thoáng, không lồng quá nhiều hộp */
     main {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 2.25rem 1.25rem 4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
+      padding: 3rem 1.25rem 4.5rem;
     }
+
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, rgba(13, 30, 48, 0.86), rgba(5, 12, 22, 0.9));
-      border: 1px solid var(--border-ice);
-      border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.48), inset 0 0 40px rgba(125, 211, 252, 0.07);
       display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 1.75rem;
+      grid-template-columns: 128px 1fr;
+      gap: 1.85rem;
       align-items: center;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-subtle);
     }
+
     .avatar {
-      width: 140px;
-      height: 140px;
-      border-radius: 18px;
+      width: 128px;
+      height: 128px;
+      border-radius: 20px;
       object-fit: cover;
-      border: 2px solid var(--ice-primary);
-      box-shadow: 0 0 26px var(--ice-glow);
+      border: 2px solid var(--border-ice);
+      box-shadow: 0 0 24px var(--ice-glow);
       background: #0d2236;
     }
-    .student-name { font-size: 1.12rem; font-weight: 700; color: var(--ice-primary); margin-bottom: 0.25rem; }
-    h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); color: #f0f9ff; letter-spacing: -0.01em; line-height: 1.25; }
-    .meta { color: var(--ice-primary); margin: 0.5rem 0 0.85rem; font-size: 0.96rem; }
-    .lead { color: var(--text-main); max-width: 76ch; }
-    section.panel {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-ice);
-      border-radius: 18px;
-      padding: 1.75rem;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.34);
+
+    .student-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ice-primary);
+      margin-bottom: 0.25rem;
     }
-    .sec-head { margin-bottom: 1rem; padding-bottom: 0.65rem; border-bottom: 1px solid rgba(125, 211, 252, 0.16); }
-    .sec-tag { font-size: 0.82rem; color: var(--ice-primary); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-    h2 { font-size: 1.4rem; color: var(--ice-bright); margin-top: 0.15rem; }
-    h3 { font-size: 1.05rem; color: var(--ice-primary); margin: 0 0 0.45rem; }
-    .card h3 { margin-top: 0; }
-    section.panel > h3 { margin-top: 1.15rem; }
-    p + p { margin-top: 0.65rem; }
-    ul, ol { padding-left: 1.35rem; margin-top: 0.4rem; }
-    li + li { margin-top: 0.35rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 0.75rem; }
-    .card { background: var(--bg-card); border: 1px solid rgba(125, 211, 252, 0.16); border-radius: 14px; padding: 1.15rem; }
-    .table-wrap { overflow-x: auto; margin-top: 0.75rem; border-radius: 12px; border: 1px solid rgba(125, 211, 252, 0.18); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: rgba(5, 14, 24, 0.75); }
-    th, td { padding: 0.7rem 0.85rem; text-align: left; border-bottom: 1px solid rgba(125, 211, 252, 0.12); vertical-align: top; }
-    th { color: var(--ice-bright); background: rgba(125, 211, 252, 0.12); font-weight: 600; }
-    details {
-      margin-top: 0.9rem;
-      background: rgba(6, 16, 28, 0.72);
-      border: 1px solid rgba(125, 211, 252, 0.22);
-      border-radius: 12px;
-      padding: 0.8rem 1rem;
+
+    h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      color: #f0f9ff;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      font-weight: 800;
     }
-    summary { cursor: pointer; color: var(--ice-bright); font-weight: 600; }
-    details[open] summary { margin-bottom: 0.65rem; color: var(--ice-primary); }
-    .proof-grid {
+
+    .meta {
+      color: var(--ice-primary);
+      margin: 0.55rem 0 0.9rem;
+      font-size: 0.94rem;
+    }
+
+    .lead {
+      color: var(--text-main);
+      max-width: 72ch;
+      font-size: 0.98rem;
+    }
+
+    /* Mục lục nhanh ở đầu trang */
+    .toc-section {
+      padding: 2rem 0 2.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .toc-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ice-primary);
+      margin-bottom: 1rem;
+    }
+
+    .toc-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.75rem;
+      gap: 0.5rem 1.5rem;
+      list-style: none;
+      padding: 0;
     }
+
+    .toc-grid a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      padding: 0.45rem 0;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.94rem;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toc-grid a span.num {
+      color: var(--ice-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .toc-grid a:hover {
+      color: var(--ice-primary);
+      border-bottom-color: var(--ice-primary);
+    }
+
+    /* Các mục nội dung — phân tách bằng khoảng trắng & đường kẻ */
+    section.chapter {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      scroll-margin-top: 72px;
+    }
+
+    section.chapter:last-of-type {
+      border-bottom: none;
+    }
+
+    .sec-head {
+      margin-bottom: 1.25rem;
+    }
+
+    .sec-tag {
+      font-size: 0.8rem;
+      color: var(--ice-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(1.38rem, 2.4vw, 1.7rem);
+      color: var(--ice-bright);
+      margin-top: 0.2rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      font-size: 1.04rem;
+      color: var(--ice-primary);
+      margin: 0 0 0.5rem;
+      font-weight: 600;
+    }
+
+    p + p {
+      margin-top: 0.7rem;
+    }
+
+    ul, ol {
+      padding-left: 1.35rem;
+      margin-top: 0.45rem;
+    }
+
+    li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* Lưới 2 cột thoáng, dùng đường kẻ trái thay vì hộp kín */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem 2.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .info-col {
+      padding-left: 1rem;
+      border-left: 2px solid rgba(125, 211, 252, 0.35);
+    }
+
+    /* Điểm nhấn nhẹ cho phần khai báo/tóm tắt */
+    .callout {
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--ice-primary);
+      border-radius: 10px;
+    }
+
+    /* Bảng cuộn ngang mượt trên mobile */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      background: rgba(5, 14, 26, 0.65);
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--ice-bright);
+      background: rgba(125, 211, 252, 0.1);
+      font-weight: 600;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Details mở rộng */
+    details {
+      margin-top: 1.15rem;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.85rem;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--ice-bright);
+      font-weight: 600;
+      font-size: 0.95rem;
+      list-style-position: inside;
+      transition: color 0.18s ease;
+    }
+
+    summary:hover {
+      color: var(--ice-primary);
+    }
+
+    details[open] summary {
+      margin-bottom: 0.85rem;
+      color: var(--ice-primary);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
     .proof-grid img {
       width: 100%;
       border-radius: 8px;
-      border: 1px solid rgba(125, 211, 252, 0.18);
+      border: 1px solid var(--border-subtle);
       display: block;
       background: rgba(4, 12, 22, 0.65);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    code { color: var(--ice-bright); background: rgba(125, 211, 252, 0.13); padding: 0.12rem 0.38rem; border-radius: 6px; font-size: 0.88em; }
+
+    .proof-grid img:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-ice);
+    }
+
+    code {
+      color: var(--ice-bright);
+      background: rgba(125, 211, 252, 0.12);
+      padding: 0.14rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.86em;
+    }
+
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.9rem;
-      padding: 1.5rem 1rem 3rem;
-      border-top: 1px solid rgba(125, 211, 252, 0.12);
-      max-width: 1120px;
+      font-size: 0.88rem;
+      padding: 2rem 1rem 3.5rem;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 980px;
       margin: 0 auto;
     }
+
+    /* Nút bật/tắt nhạc nền */
     .audio-toggle {
       position: fixed;
       right: 18px;
       bottom: 18px;
       z-index: 60;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       border: 1px solid var(--border-ice);
-      background: rgba(8, 22, 38, 0.9);
+      background: rgba(8, 22, 38, 0.92);
       color: var(--ice-bright);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 18px var(--ice-glow);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(10px);
       cursor: pointer;
       display: grid;
       place-items: center;
-      font-size: 1.28rem;
+      font-size: 1.25rem;
       transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
+
     .audio-toggle:hover {
       transform: scale(1.06);
       border-color: var(--ice-primary);
-      background: rgba(14, 36, 60, 0.96);
     }
+
     .audio-toggle.is-muted {
       color: var(--text-muted);
-      opacity: 0.85;
     }
-    @media (max-width: 680px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .avatar { margin: 0 auto; }
+
+    /* Lightbox phóng to ảnh */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 14, 0.92);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      border: 1px solid var(--border-ice);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-ice);
+      background: rgba(8, 22, 38, 0.9);
+      color: var(--ice-bright);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.25rem;
+      }
+      .avatar {
+        margin: 0 auto;
+        width: 112px;
+        height: 112px;
+      }
+      .lead {
+        margin-inline: auto;
+      }
+      main {
+        padding-top: 2rem;
+      }
+      section.chapter {
+        padding: 2.25rem 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .proof-grid img,
+      nav a,
+      .audio-toggle {
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -212,20 +517,20 @@
     <div class="nav-wrap">
       <a class="brand" href="#top"><span class="brand-dot"></span>Hồ sơ cá nhân</a>
       <nav aria-label="Điều hướng chính">
-        <a href="#top">Giới thiệu</a>
-        <a href="#nv1">NV1</a>
-        <a href="#nv2">NV2</a>
-        <a href="#nv3">NV3</a>
-        <a href="#nv4">NV4</a>
-        <a href="#nv5">NV5</a>
-        <a href="#nv6">NV6</a>
+        <a href="#top" class="active">Giới thiệu</a>
+        <a href="#nv1">Quản lý tệp</a>
+        <a href="#nv2">Tìm kiếm</a>
+        <a href="#nv3">Viết Prompt</a>
+        <a href="#nv4">Hợp tác</a>
+        <a href="#nv5">Sáng tạo AI</a>
+        <a href="#nv6">AI có trách nhiệm</a>
         <a href="#tong-ket">Tổng kết</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" aria-label="Giới thiệu">
       <img class="avatar" src="avt.jpg" alt="Ảnh đại diện Đàm Hoàng Hải" onerror="this.style.display='none'" />
       <div>
         <p class="student-name">Đàm Hoàng Hải</p>
@@ -237,14 +542,27 @@
       </div>
     </section>
 
-    <section id="nv1" class="panel">
+    <nav class="toc-section" aria-label="Mục lục nhanh">
+      <p class="toc-title">Mục lục nhanh</p>
+      <ul class="toc-grid">
+        <li><a href="#nv1"><span class="num">01</span> Quản lý tệp và thư mục trên Windows</a></li>
+        <li><a href="#nv2"><span class="num">02</span> Tìm kiếm &amp; đánh giá thông tin học thuật</a></li>
+        <li><a href="#nv3"><span class="num">03</span> Viết Prompt hiệu quả cho học tập</a></li>
+        <li><a href="#nv4"><span class="num">04</span> Công cụ hợp tác trực tuyến nhóm</a></li>
+        <li><a href="#nv5"><span class="num">05</span> Sáng tạo nội dung với hệ sinh thái AI</a></li>
+        <li><a href="#nv6"><span class="num">06</span> Sử dụng AI có trách nhiệm</a></li>
+        <li><a href="#tong-ket"><span class="num">07</span> Tổng kết và đánh giá cá nhân</a></li>
+      </ul>
+    </nav>
+
+    <section id="nv1" class="chapter">
       <div class="sec-head">
         <span class="sec-tag">Nhiệm vụ 1 · Hệ điều hành</span>
         <h2>Quản lý tệp và thư mục trên Windows</h2>
       </div>
       <p>Thực hành thao tác quản lý tệp và thư mục trên File Explorer (<code>Win + E</code>), làm việc trên ổ đĩa dữ liệu <code>New Volume (D:)</code> để tách biệt dữ liệu cá nhân khỏi hệ thống (tên thư mục/tệp không dấu, tách bạch theo mục đích để dễ tra cứu).</p>
-      <div class="grid-2">
-        <div class="card">
+      <div class="split-grid">
+        <div class="info-col">
           <h3>Cấu trúc thư mục &amp; quy ước</h3>
           <ul>
             <li>Thư mục gốc: <code>D:\ThucHanh_DamHoangHai</code></li>
@@ -252,7 +570,7 @@
             <li>Tệp thực hành: <code>GhiChuQuanTrong.txt</code>, <code>DiChuyen.txt</code></li>
           </ul>
         </div>
-        <div class="card">
+        <div class="info-col">
           <h3>12 bước thao tác đã thực hiện</h3>
           <ol>
             <li>Mở File Explorer (<code>Win + E</code>) và truy cập <code>New Volume (D:)</code>.</li>
@@ -263,7 +581,7 @@
         </div>
       </div>
       <details class="proof-box">
-        <summary>Ảnh minh chứng NV1 (10 ảnh — bấm để mở/thu gọn)</summary>
+        <summary>Ảnh minh chứng NV1 (10 ảnh — bấm vào ảnh để phóng to)</summary>
         <div class="proof-grid">
           <img src="%E1%BA%A2nh%20ch%E1%BB%A5p%20m%C3%A0n%20h%C3%ACnh%202026-10-17%20112737.png" alt="NV1 minh chứng 1" onerror="this.style.display='none'" />
           <img src="%E1%BA%A2nh%20ch%E1%BB%A5p%20m%C3%A0n%20h%C3%ACnh%202026-10-17%20112824.png" alt="NV1 minh chứng 2" onerror="this.style.display='none'" />
@@ -279,7 +597,7 @@
       </details>
     </section>
 
-    <section id="nv2" class="panel">
+    <section id="nv2" class="chapter">
       <div class="sec-head">
         <span class="sec-tag">Nhiệm vụ 2 · Thông tin học thuật</span>
         <h2>Tìm kiếm và đánh giá thông tin học thuật</h2>
@@ -307,14 +625,14 @@
       </div>
     </section>
 
-    <section id="nv3" class="panel">
+    <section id="nv3" class="chapter">
       <div class="sec-head">
         <span class="sec-tag">Nhiệm vụ 3 · Prompt Engineering</span>
         <h2>Viết Prompt hiệu quả cho các tác vụ học tập</h2>
       </div>
       <p>Thử nghiệm 3 cấp độ prompt (Cơ bản – Cải tiến – Nâng cao) trên ChatGPT &amp; Gemini với 3 tác vụ: (1) Tóm tắt Kasneci et al. (2023), (2) Giải thích LLM, (3) Tạo bộ câu hỏi ôn tập theo thang Bloom.</p>
-      <div class="grid-2">
-        <div class="card">
+      <div class="split-grid">
+        <div class="info-col">
           <h3>Kỹ thuật nâng cao áp dụng</h3>
           <ul>
             <li><strong>Role &amp; Context:</strong> Định vị vai trò và đối tượng người học.</li>
@@ -323,7 +641,7 @@
             <li><strong>Constraints &amp; Format:</strong> Chống ảo giác thông tin, xuất bảng 4 cột.</li>
           </ul>
         </div>
-        <div class="card">
+        <div class="info-col">
           <h3>6 nguyên tắc cốt lõi</h3>
           <ol>
             <li>Xác định rõ vai trò &amp; đối tượng.</li>
@@ -336,7 +654,7 @@
         </div>
       </div>
       <details class="proof-box">
-        <summary>Ảnh minh chứng NV3 (8 ảnh — bấm để mở/thu gọn)</summary>
+        <summary>Ảnh minh chứng NV3 (8 ảnh — bấm vào ảnh để phóng to)</summary>
         <div class="proof-grid">
           <img src="Screenshot%202027-01-01%20152144.png" alt="NV3 minh chứng 1" onerror="this.style.display='none'" />
           <img src="Screenshot%202027-01-01%20152144%20-%20Copy.png" alt="NV3 minh chứng 2" onerror="this.style.display='none'" />
@@ -350,7 +668,7 @@
       </details>
     </section>
 
-    <section id="nv4" class="panel">
+    <section id="nv4" class="chapter">
       <div class="sec-head">
         <span class="sec-tag">Nhiệm vụ 4 · Cộng tác số</span>
         <h2>Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h2>
@@ -378,7 +696,7 @@
         </ul>
       </details>
       <details class="proof-box">
-        <summary>Ảnh minh chứng NV4 (2 ảnh — bấm để mở/thu gọn)</summary>
+        <summary>Ảnh minh chứng NV4 (2 ảnh — bấm vào ảnh để phóng to)</summary>
         <div class="proof-grid">
           <img src="Screenshot%202027-01-01%20152527.png" alt="NV4 minh chứng 1" onerror="this.style.display='none'" />
           <img src="Screenshot%202027-01-01%20152538.png" alt="NV4 minh chứng 2" onerror="this.style.display='none'" />
@@ -386,7 +704,7 @@
       </details>
     </section>
 
-    <section id="nv5" class="panel">
+    <section id="nv5" class="chapter">
       <div class="sec-head">
         <span class="sec-tag">Nhiệm vụ 5 · AI tạo sinh</span>
         <h2>Sáng tạo nội dung với hệ sinh thái AI</h2>
@@ -398,7 +716,7 @@
         <li><strong>Canva AI (~25% dàn trang):</strong> Dùng Magic Design &amp; Background Remover, tinh chỉnh lưới, font tiếng Việt và footer tác giả (tổng thời gian rút từ 4–5 giờ còn ~1,5 giờ).</li>
       </ul>
       <details class="proof-box">
-        <summary>Ảnh minh chứng NV5 (4 ảnh — bấm để mở/thu gọn)</summary>
+        <summary>Ảnh minh chứng NV5 (4 ảnh — bấm vào ảnh để phóng to)</summary>
         <div class="proof-grid">
           <img src="Screenshot%202027-01-01%20152727.png" alt="NV5 minh chứng 1" onerror="this.style.display='none'" />
           <img src="Screenshot%202027-01-01%20152737.png" alt="NV5 minh chứng 2" onerror="this.style.display='none'" />
@@ -408,14 +726,14 @@
       </details>
     </section>
 
-    <section id="nv6" class="panel">
+    <section id="nv6" class="chapter">
       <div class="sec-head">
         <span class="sec-tag">Nhiệm vụ 6 · Liêm chính &amp; đạo đức</span>
         <h2>Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h2>
       </div>
       <p>Phân tích định hướng chính sách AI tại ĐHQGHN (hỗ trợ có kiểm soát, giữ liêm chính học thuật, khai báo minh bạch), quy trình 3 prompt kiểm chứng và ranh giới giữa hỗ trợ hợp lý với gian lận học thuật/bản quyền.</p>
-      <div class="grid-2">
-        <div class="card">
+      <div class="split-grid">
+        <div class="info-col">
           <h3>Bộ 6 nguyên tắc cá nhân</h3>
           <ol>
             <li>Tự chủ tư duy và làm việc độc lập.</li>
@@ -426,39 +744,39 @@
             <li>Dùng AI để nâng cao kỹ năng, tránh lệ thuộc.</li>
           </ol>
         </div>
-        <div class="card">
+        <div class="callout">
           <h3>Khai báo minh bạch</h3>
           <p>AI chỉ hỗ trợ gợi ý dàn ý, bản nháp rủi ro và rà soát diễn đạt; khâu kiểm chứng nguồn, chỉnh sửa và chịu trách nhiệm cuối cùng do sinh viên thực hiện.</p>
         </div>
       </div>
       <details class="proof-box">
-        <summary>Ảnh minh chứng NV6 (1 ảnh — bấm để mở/thu gọn)</summary>
+        <summary>Ảnh minh chứng NV6 (1 ảnh — bấm vào ảnh để phóng to)</summary>
         <div class="proof-grid">
           <img src="Screenshot%202027-01-01%20153221.png" alt="NV6 minh chứng" onerror="this.style.display='none'" />
         </div>
       </details>
     </section>
 
-    <section id="tong-ket" class="panel">
+    <section id="tong-ket" class="chapter">
       <div class="sec-head">
         <span class="sec-tag">Tổng kết · Đánh giá cuối kỳ</span>
         <h2>Tổng kết và đánh giá cá nhân</h2>
       </div>
       <p>Xây dựng Digital Portfolio không chỉ là việc gom các bài tập đã làm lên một trang web, mà là quá trình tôi tự hệ thống lại cách mình tư duy và làm việc trong môi trường số xuyên suốt học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (ĐHQGHN). Khi đặt toàn bộ 6 nhiệm vụ cạnh nhau, tôi nhận ra giá trị lớn nhất nằm ở sự liên kết: từ cách tổ chức dữ liệu nền tảng, kiểm chứng nguồn học thuật, tối ưu prompt cho AI, phối hợp nhóm trực tuyến, sản xuất nội dung đa phương tiện cho đến giữ vững liêm chính học thuật.</p>
-      <div class="grid-2">
-        <div class="card">
+      <div class="split-grid">
+        <div class="info-col">
           <h3>Kiến thức và kỹ năng cốt lõi</h3>
           <p>Tôi chuyển từ thói quen làm việc rời rạc sang quy trình có kiểm soát — biết thiết kế cấu trúc thư mục và đặt tên nhất quán, dùng toán tử tìm kiếm nâng cao để lọc nguồn tin cậy, so sánh nhiều phiên bản prompt thay vì nhận câu trả lời đầu tiên, đồng thời áp dụng nguyên tắc AI có trách nhiệm để tránh đạo văn và ảo giác thông tin.</p>
         </div>
-        <div class="card">
+        <div class="info-col">
           <h3>Điểm tâm đắc nhất</h3>
           <p>Cách trình bày minh chứng không dừng ở ảnh chụp hay tệp đính kèm, mà đi kèm bối cảnh, lý do lựa chọn giải pháp và đối chiếu trực tiếp với rubric; đồng thời giữ được sự nhất quán khi xuất bản cả website lẫn bản lưu trữ PDF.</p>
         </div>
-        <div class="card">
+        <div class="info-col">
           <h3>Thách thức và cách khắc phục</h3>
           <p>Khó khăn lớn nhất là giữ mạch thông tin thống nhất giữa các trang, cân bằng giữa tốc độ gợi ý của AI với độ chính xác học thuật, và tránh dồn việc tổng hợp vào cuối kỳ. Tôi giải quyết bằng cách chuẩn hóa khung nội dung từ đầu, luôn kiểm chứng lại nguồn trước khi chốt bài và cập nhật minh chứng theo từng chặng.</p>
         </div>
-        <div class="card">
+        <div class="info-col">
           <h3>Sự trưởng thành và định hướng tương lai</h3>
           <p>Sau môn học, portfolio này sẽ tiếp tục là kho lưu trữ mở để tôi cập nhật các dự án, nghiên cứu và sản phẩm mới; trong học tập lẫn công việc sau này, tôi ưu tiên tư duy phản biện, kỷ luật dữ liệu và chuẩn mực đạo đức khi dùng AI.</p>
         </div>
@@ -470,15 +788,24 @@
     Đàm Hoàng Hải · MSSV 25030697 · Lớp QHX6 · Digital Portfolio (GitHub Pages)
   </footer>
 
-  <audio id="bg-audio" src="Download.mp4" loop preload="auto" playsinline></audio>
-  <button id="audio-toggle" class="audio-toggle is-muted" type="button" aria-label="Bật hoặc tắt âm thanh" aria-pressed="false" title="Bật/Tắt nhạc nền">🔇</button>
+  <!-- Lightbox phóng to ảnh -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Đóng ảnh">&times;</button>
+    <img id="lightbox-img" src="" alt="Ảnh minh chứng phóng to" />
+  </div>
+
+  <audio id="bg-audio" src="Download.mp4" loop preload="none" playsinline></audio>
+  <button id="audio-toggle" class="audio-toggle is-muted" type="button" aria-label="Bật nhạc nền" aria-pressed="false" title="Bật nhạc nền">🔇</button>
 
   <script>
+    // 1. Nền sao & sao băng (tần suất thấp + hỗ trợ prefers-reduced-motion)
     (function () {
       const canvas = document.getElementById("sky-canvas");
       const ctx = canvas.getContext("2d");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let reducedMotion = motionQuery.matches;
       let width = 0, height = 0, stars = [], meteors = [];
+      let rafId = null;
 
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -487,91 +814,121 @@
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const starCount = Math.min(280, Math.floor((width * height) / 5200));
+        const starCount = Math.min(180, Math.floor((width * height) / 8000));
         stars = Array.from({ length: starCount }, () => ({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 1.7 + 0.35,
-          baseAlpha: Math.random() * 0.78 + 0.2,
-          twinkleSpeed: Math.random() * 0.028 + 0.006,
+          r: Math.random() * 1.4 + 0.35,
+          baseAlpha: Math.random() * 0.6 + 0.18,
+          twinkleSpeed: Math.random() * 0.016 + 0.004,
           phase: Math.random() * Math.PI * 2,
-          iceTint: Math.random() > 0.3
+          iceTint: Math.random() > 0.35
         }));
       }
 
       function spawnMeteor() {
-        const startX = Math.random() * (width * 1.2) - width * 0.1;
-        const startY = Math.random() * (height * 0.45) - 50;
-        const speed = Math.random() * 7.5 + 8.5;
-        const angle = Math.PI * 0.24 + (Math.random() * 0.08 - 0.04);
+        const startX = Math.random() * (width * 1.05);
+        const startY = Math.random() * (height * 0.35) - 40;
+        const speed = Math.random() * 3.5 + 5.5;
+        const angle = Math.PI * 0.24 + (Math.random() * 0.06 - 0.03);
         meteors.push({
-          x: startX, y: startY,
-          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-          len: Math.random() * 130 + 90, alpha: 1, width: Math.random() * 1.7 + 1.1
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          len: Math.random() * 90 + 65,
+          alpha: 0.72,
+          width: Math.random() * 1.1 + 0.9
         });
       }
 
-      let lastMeteorTime = 0;
-      function render(now) {
-        ctx.clearRect(0, 0, width, height);
-        const aura = ctx.createRadialGradient(width * 0.78, height * 0.12, 20, width * 0.78, height * 0.12, Math.max(width, height) * 0.58);
-        aura.addColorStop(0, "rgba(125, 211, 252, 0.11)");
-        aura.addColorStop(0.5, "rgba(56, 189, 248, 0.04)");
-        aura.addColorStop(1, "rgba(3, 7, 13, 0)");
-        ctx.fillStyle = aura;
-        ctx.fillRect(0, 0, width, height);
+      let lastMeteorTime = performance.now();
+      let nextInterval = 3200;
 
+      function drawStatic() {
+        ctx.clearRect(0, 0, width, height);
         for (const s of stars) {
-          s.phase += s.twinkleSpeed;
-          const alpha = reducedMotion ? s.baseAlpha : Math.max(0.08, Math.min(1, s.baseAlpha + Math.sin(s.phase) * 0.35));
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = s.iceTint ? `rgba(186, 230, 253, ${alpha})` : `rgba(240, 249, 255, ${alpha})`;
+          ctx.fillStyle = s.iceTint
+            ? `rgba(186, 230, 253, ${s.baseAlpha})`
+            : `rgba(240, 249, 255, ${s.baseAlpha})`;
+          ctx.fill();
+        }
+      }
+
+      function render(now) {
+        if (reducedMotion) {
+          drawStatic();
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        for (const s of stars) {
+          s.phase += s.twinkleSpeed;
+          const alpha = Math.max(0.08, Math.min(0.88, s.baseAlpha + Math.sin(s.phase) * 0.22));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.iceTint
+            ? `rgba(186, 230, 253, ${alpha})`
+            : `rgba(240, 249, 255, ${alpha})`;
           ctx.fill();
         }
 
-        if (!reducedMotion) {
-          if (now - lastMeteorTime > 280 + Math.random() * 460) {
-            spawnMeteor();
-            if (Math.random() > 0.6) spawnMeteor();
-            lastMeteorTime = now;
-          }
-          for (let i = meteors.length - 1; i >= 0; i--) {
-            const m = meteors[i];
-            const mag = Math.hypot(m.vx, m.vy);
-            const tailX = m.x - (m.vx / mag) * m.len;
-            const tailY = m.y - (m.vy / mag) * m.len;
-            const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-            grad.addColorStop(0, `rgba(240, 249, 255, ${m.alpha})`);
-            grad.addColorStop(0.28, `rgba(125, 211, 252, ${m.alpha * 0.78})`);
-            grad.addColorStop(1, "rgba(56, 189, 248, 0)");
-            ctx.beginPath();
-            ctx.moveTo(m.x, m.y);
-            ctx.lineTo(tailX, tailY);
-            ctx.strokeStyle = grad;
-            ctx.lineWidth = m.width;
-            ctx.lineCap = "round";
-            ctx.stroke();
-            ctx.beginPath();
-            ctx.arc(m.x, m.y, m.width * 1.45, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(224, 242, 254, ${m.alpha})`;
-            ctx.fill();
-            m.x += m.vx; m.y += m.vy; m.alpha -= 0.011;
-            if (m.x > width + 220 || m.y > height + 220 || m.alpha <= 0) meteors.splice(i, 1);
+        if (now - lastMeteorTime > nextInterval) {
+          spawnMeteor();
+          lastMeteorTime = now;
+          nextInterval = 2800 + Math.random() * 2000;
+        }
+
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const mag = Math.hypot(m.vx, m.vy);
+          const tailX = m.x - (m.vx / mag) * m.len;
+          const tailY = m.y - (m.vy / mag) * m.len;
+          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          grad.addColorStop(0, `rgba(224, 242, 254, ${m.alpha})`);
+          grad.addColorStop(0.35, `rgba(125, 211, 252, ${m.alpha * 0.55})`);
+          grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = m.width;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          m.x += m.vx;
+          m.y += m.vy;
+          m.alpha -= 0.008;
+          if (m.x > width + 180 || m.y > height + 180 || m.alpha <= 0) {
+            meteors.splice(i, 1);
           }
         }
-        requestAnimationFrame(render);
+        rafId = requestAnimationFrame(render);
       }
+
+      motionQuery.addEventListener("change", (e) => {
+        reducedMotion = e.matches;
+        meteors = [];
+        if (rafId) cancelAnimationFrame(rafId);
+        if (reducedMotion) drawStatic();
+        else rafId = requestAnimationFrame(render);
+      });
+
       resize();
-      window.addEventListener("resize", resize);
-      requestAnimationFrame(render);
+      window.addEventListener("resize", () => {
+        resize();
+        if (reducedMotion) drawStatic();
+      });
+      if (reducedMotion) drawStatic();
+      else rafId = requestAnimationFrame(render);
     })();
 
+    // 2. Nhạc nền: CHỈ phát khi người dùng chủ động nhấn nút
     (function () {
       const audio = document.getElementById("bg-audio");
       const btn = document.getElementById("audio-toggle");
       if (!audio || !btn) return;
-
       audio.loop = true;
       audio.volume = 0.45;
 
@@ -580,49 +937,87 @@
         btn.textContent = playing ? "🔊" : "🔇";
         btn.classList.toggle("is-muted", !playing);
         btn.setAttribute("aria-pressed", String(playing));
+        btn.setAttribute("aria-label", playing ? "Tắt nhạc nền" : "Bật nhạc nền");
         btn.title = playing ? "Tắt nhạc nền" : "Bật nhạc nền";
       }
 
-      async function tryPlay() {
-        try {
-          audio.muted = false;
-          await audio.play();
-          syncUI();
-          return true;
-        } catch (err) {
-          syncUI();
-          return false;
-        }
-      }
-
-      tryPlay();
-
-      const unlock = () => {
+      btn.addEventListener("click", async () => {
         if (audio.paused) {
-          tryPlay().then((ok) => {
-            if (ok) {
-              document.removeEventListener("pointerdown", unlock);
-              document.removeEventListener("keydown", unlock);
-            }
-          });
-        }
-      };
-      document.addEventListener("pointerdown", unlock, { passive: true });
-      document.addEventListener("keydown", unlock, { passive: true });
-
-      btn.addEventListener("click", async (ev) => {
-        ev.stopPropagation();
-        if (audio.paused) {
-          await tryPlay();
+          try {
+            audio.muted = false;
+            await audio.play();
+          } catch (err) {
+            console.warn("Không thể phát nhạc:", err);
+          }
         } else {
           audio.pause();
-          syncUI();
         }
+        syncUI();
       });
 
       audio.addEventListener("play", syncUI);
       audio.addEventListener("pause", syncUI);
-      audio.addEventListener("volumechange", syncUI);
+      syncUI();
+    })();
+
+    // 3. Tự động highlight mục menu theo nội dung đang đọc
+    (function () {
+      const navLinks = Array.from(document.querySelectorAll("header nav a"));
+      const sections = navLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      function setActive(id) {
+        navLinks.forEach(link => {
+          const isMatch = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", isMatch);
+          if (isMatch) {
+            link.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible && visible.target.id) {
+            setActive(visible.target.id);
+          }
+        },
+        { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+      );
+
+      sections.forEach(sec => observer.observe(sec));
+    })();
+
+    // 4. Lightbox phóng to ảnh minh chứng
+    (function () {
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const closeBtn = document.getElementById("lightbox-close");
+
+      function close() {
+        lightbox.classList.remove("open");
+        lightboxImg.src = "";
+      }
+
+      document.querySelectorAll(".proof-grid img").forEach(img => {
+        img.addEventListener("click", () => {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add("open");
+        });
+      });
+
+      closeBtn.addEventListener("click", close);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lightbox.classList.contains("open")) close();
+      });
     })();
   </script>
 </body>
